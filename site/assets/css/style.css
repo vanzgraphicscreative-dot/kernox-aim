@@ -139,6 +139,35 @@ main::after {
   text-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
 }
 
+.keys-link {
+  position: absolute;
+  left: 28px;
+  bottom: 86px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  background: rgba(192, 132, 252, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, text-shadow 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keys-link:hover,
+.keys-link:focus-visible {
+  color: #0d0716;
+  background: var(--accent-bright);
+  text-shadow: none;
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.55);
+  outline: none;
+}
+
 .credit {
   position: absolute;
   right: 28px;
@@ -228,6 +257,11 @@ main::after {
     right: 20px;
     top: 32px;
     bottom: auto;
+  }
+
+  .keys-link {
+    left: 20px;
+    bottom: 78px;
   }
 }
 

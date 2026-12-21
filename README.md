@@ -12,7 +12,7 @@ The key is checked on the phone and remembered, so the app then opens without a 
 </p>
 
 <p align="center">
-  <a href="https://github.com/1337Xcode/AimBuddy/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/1337Xcode/AimBuddy?include_prereleases&label=release"></a>
+  <a href="https://github.com/vanzgraphicscreative-dot/kernox-aim/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/vanzgraphicscreative-dot/kernox-aim?include_prereleases&label=release"></a>
   <img alt="Android 11 or newer, arm64" src="https://img.shields.io/badge/android-11%2B%20%C2%B7%20arm64-3ddc84">
   <a href="LICENSE"><img alt="License: AimBuddy Community Free Use" src="https://img.shields.io/badge/license-Community%20Free%20Use-blue"></a>
 </p>
@@ -558,7 +558,7 @@ Each change below was measured when it was made, and the figures are in the [cha
 
 ## Install
 
-1. Download `AimBuddy-v<version>.apk` from [Releases](https://github.com/1337Xcode/AimBuddy/releases) and open it. The `-debug` file beside it is a debuggable build for testing and bug reports; you do not need it. The app installs over 0.3.0-beta.2 and later without uninstalling. If Android says the package conflicts with an existing one, uninstall the old copy once and install again, see [Troubleshooting](docs/Troubleshooting.md).
+1. Download `KERNOX-v<version>-release.apk` from [Releases](https://github.com/vanzgraphicscreative-dot/kernox-aim/releases) and open it. The `-debug` file beside it is a debuggable build for testing and bug reports; you do not need it. The app installs over 0.3.0-beta.2 and later without uninstalling. If Android says the package conflicts with an existing one, uninstall the old copy once and install again, see [Troubleshooting](docs/Troubleshooting.md).
 2. Open AimBuddy. It opens on the Models page: tap Get on AimBuddy General, or import a model of your own. The app carries no model, so this comes first.
 3. When it asks, allow display over other apps, notifications and screen capture.
 4. To let AimBuddy steer the camera, give it touch access with [Shizuku](docs/ShizukuSetup.md) (no root needed) or with root, and check it with Test touch access on the Touch access screen. Without either, AimBuddy still outlines people.

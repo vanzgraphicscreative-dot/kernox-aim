@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="KERNØX">
+  <defs>
+    <linearGradient id="kGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9333ea"/>
+      <stop offset="0.55" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="21.5" fill="url(#kGradient)"/>
+  <rect x="2.6" y="2.6" width="94.8" height="94.8" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+  <path d="M36 25V75 M36 52L65 25 M40 49L67 75" fill="none" stroke="#ffffff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

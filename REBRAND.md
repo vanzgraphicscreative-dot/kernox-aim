@@ -25,6 +25,7 @@ The native library `libesp_native.so` links against the NDK's OpenMP runtime (`l
 
 - **Key website**: `kernox-keys/` (static page + `/api/generate` + `/api/verify`), deployed to Vercel at https://kernox-keys.vercel.app. Keys are minted there behind an admin password; environment variables `KERNX_KEY_SECRET` and `ADMIN_PASSWORD` hold the signing secret and the password.
 - **Key format**: `KX-XXXX-XXXX-XXXX-XXXX-XXXX` (Crockford base32 of a random 5-byte payload plus a 7-byte HMAC-SHA256 tag). I/L/O are accepted as 1/1/0 and dashes/spaces are ignored.
+A key can carry an expiry: append `|exp=<unix-seconds>` (e.g. from the website, which offers "1 day", "1 week", "1 month", "1 year", or none). An expired key is not valid.
 - **App gate**: `ProductKey.kt` checks the key on the phone with the same secret and `ActivationScreen.kt` shows a purple activation screen until a valid key is entered. The activated key is stored in app-private SharedPreferences (`kernox_product_key`); no network is needed to activate. `MainActivity.onCreate` shows the gate before the existing home flow; all existing screens and logic are unchanged.
 - **Own repo URLs**: the model store, update feed and releases page now point at `vanzgraphicscreative-dot/kernox-aim`, so the store lists the KERNØX model names and the app does not offer upstream AimBuddy updates.
 

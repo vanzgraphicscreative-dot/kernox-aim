@@ -11,7 +11,8 @@ import javax.crypto.spec.SecretKeySpec
  * A key looks like `KX-XXXX-XXXX-XXXX-XXXX-XXXX`. It carries a random 5-byte payload and a 7-byte
  * HMAC-SHA256 tag over that payload, written in Crockford base32 (no I, L, O or U). The matching
  * generator is the KERNØX key website; both sides share the same secret and the same `KX1` prefix.
- * The check runs on the phone, so an activated app works without a network connection.
+ * A key may also carry an expiry, as `|exp=<unix-seconds>` after the key; an expired key is not
+ * valid. The check runs on the phone, so an activated app works without a network connection.
  */
 object ProductKey {
 
@@ -45,7 +46,8 @@ object ProductKey {
 
     /** Whether [input] is a key minted by the KERNØX key website. */
     fun isValid(input: String): Boolean {
-        val code = normalize(input)
+        val (base, exp) = parseKey(input) ?: return false
+        val code = normalize(base)
         if (code.length != PREFIX.length + BODY_CHARS || !code.startsWith(PREFIX)) return false
         val bytes = base32Decode(code.substring(PREFIX.length)) ?: return false
         val payload = bytes.copyOfRange(0, PAYLOAD_BYTES)
@@ -55,8 +57,23 @@ object ProductKey {
         mac.update(DATA_PREFIX.toByteArray(Charsets.UTF_8))
         mac.update(payload)
         val expected = mac.doFinal().copyOfRange(0, TAG_BYTES)
-        return MessageDigest.isEqual(tag, expected)
+        if (!MessageDigest.isEqual(tag, expected)) return false
+        val expiresAt = exp
+        if (expiresAt != null && expiresAt <= currentEpochSeconds()) return false
+        return true
     }
+
+    /** Splits an optional `|exp=<unix>` suffix off a key. */
+    private fun parseKey(input: String): Pair<String, Long?>? {
+        val bar = input.indexOf('|')
+        if (bar < 0) return Pair(input, null)
+        val base = input.substring(0, bar)
+        val expPart = input.substring(bar + 1)
+        val match = Regex("^\\s*exp=(\\d+)\\s*$").find(expPart) ?: return null
+        return Pair(base, match.groupValues[1].toLong())
+    }
+
+    private fun currentEpochSeconds(): Long = System.currentTimeMillis() / 1000L
 
     /** The key stored on this phone, if one was activated. */
     fun savedKey(context: Context): String? =
@@ -70,7 +87,7 @@ object ProductKey {
         if (!isValid(input)) return false
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
-            .putString(PREF_KEY, normalize(input))
+            .putString(PREF_KEY, input.trim())
             .apply()
         return true
     }

@@ -29,6 +29,28 @@ class ProductKeyTest {
     }
 
     @Test
+    fun acceptsKeyWithFutureExpiry() {
+        val key = validKeys.first()
+        val exp = (System.currentTimeMillis() / 1000) + 86400
+        assertTrue(key, ProductKey.isValid(key + "|exp=" + exp))
+    }
+
+    @Test
+    fun rejectsExpiredKey() {
+        val key = validKeys.first()
+        val exp = (System.currentTimeMillis() / 1000) - 1
+        assertFalse(key, ProductKey.isValid(key + "|exp=" + exp))
+    }
+
+    @Test
+    fun rejectsMalformedExpirySuffix() {
+        val key = validKeys.first()
+        assertFalse(ProductKey.isValid(key + "|exp=abc"))
+        assertFalse(ProductKey.isValid(key + "|wrong=123"))
+        assertFalse(ProductKey.isValid(key + "|exp="))
+    }
+
+    @Test
     fun rejectsTamperedOrMalformedKeys() {
         val key = validKeys.first()
         // Flip one character in the body.

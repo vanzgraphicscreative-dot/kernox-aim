@@ -3,7 +3,7 @@
 <p align="center"><b>KERNØX</b> is a purple-UI rebrand of <a href="https://github.com/1337XCode/AimBuddy">AimBuddy</a>. Based on AimBuddy; all credit for the original project goes to its authors.</p>
 
 <p align="center"><b>Product key:</b> the app asks for a key on first launch. Generate one at
-<a href="https://kernox-keys.vercel.app">kernox-keys.vercel.app</a>, paste it into the activation screen and tap Activate.
+<a href="https://kernox-keys.vercel.app">kernox-keys.vercel.app</a>, paste it into the activation screen and tap Activate. Keys can be set to expire after 1 day, 1 week, 1 month, or 1 year (or never).
 The key is checked on the phone and remembered, so the app then opens without a network connection.</p>
 
 <p align="center">

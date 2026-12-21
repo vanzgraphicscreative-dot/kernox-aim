@@ -250,4 +250,11 @@
     <string name="notice_open_github">Открыть GitHub</string>
     <string name="notice_dismiss">Понятно</string>
     <string name="no_browser">Браузер не найден.</string>
+    <!-- Product key -->
+    <string name="product_key_title">Ключ продукта</string>
+    <string name="product_key_subtitle">Введите ключ продукта, созданный для KERNØX, чтобы открыть приложение.</string>
+    <string name="product_key_hint">KX-XXXX-XXXX-XXXX-XXXX-XXXX</string>
+    <string name="product_key_activate">Активировать</string>
+    <string name="product_key_invalid">Ключ недействителен. Проверьте его и попробуйте снова.</string>
+    <string name="product_key_footer">Ключи создаются на сайте ключей KERNØX.</string>
 </resources>

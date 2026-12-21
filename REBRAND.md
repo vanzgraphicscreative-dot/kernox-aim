@@ -15,3 +15,19 @@ KERNØX is a purple-UI rebrand of [AimBuddy](https://github.com/1337XCode/AimBud
 
 - Application id `com.aimbuddy`, package names, JNI symbols, settings keys, file paths, update-check logic, detection/aim logic, and the site's `assets/js/app.js`.
 - Remote GitHub release/model-store services still belong to the upstream author; they are not controlled by this local copy.
+
+
+## Fix: app closed immediately on launch
+
+The native library `libesp_native.so` links against the NDK's OpenMP runtime (`libomp.so`), because `CMakeLists.txt` links `OpenMP::OpenMP_CXX` when `find_package(OpenMP)` finds the NDK's copy. That file lives inside the NDK toolchain, which AGP does not package into the APK, so on a phone the library failed to load at startup with `dlopen failed: library "libomp.so" not found` and the app exited. `app/build.gradle` now has a `stageOpenMp` task that copies `libomp.so` (arm64-v8a) from the NDK into the packaged `jniLibs`, matching the upstream release APK. Verified on an Android 15 emulator: the app launches and reaches the home/models screen with no crash.
+
+## Product key
+
+- **Key website**: `kernox-keys/` (static page + `/api/generate` + `/api/verify`), deployed to Vercel at https://kernox-keys.vercel.app. Keys are minted there behind an admin password; environment variables `KERNX_KEY_SECRET` and `ADMIN_PASSWORD` hold the signing secret and the password.
+- **Key format**: `KX-XXXX-XXXX-XXXX-XXXX-XXXX` (Crockford base32 of a random 5-byte payload plus a 7-byte HMAC-SHA256 tag). I/L/O are accepted as 1/1/0 and dashes/spaces are ignored.
+- **App gate**: `ProductKey.kt` checks the key on the phone with the same secret and `ActivationScreen.kt` shows a purple activation screen until a valid key is entered. The activated key is stored in app-private SharedPreferences (`kernox_product_key`); no network is needed to activate. `MainActivity.onCreate` shows the gate before the existing home flow; all existing screens and logic are unchanged.
+- **Own repo URLs**: the model store, update feed and releases page now point at `vanzgraphicscreative-dot/kernox-aim`, so the store lists the KERNØX model names and the app does not offer upstream AimBuddy updates.
+
+## Build notes
+
+Built with JDK 17, Android SDK platform 35, build-tools 36.0.0, NDK 29.0.13113456 and CMake 3.22.1. Release APK is signed with the local Android debug key (no release keystore was supplied), so it installs directly but is not suitable for Play Store publishing or a future signed upgrade.

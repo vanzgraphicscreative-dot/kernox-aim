@@ -216,6 +216,8 @@ android {
         main {
             assets.srcDirs = ['src/main/assets']
             jniLibs.srcDir new File(liteRtDir, 'jni')
+            // The NDK's OpenMP runtime staged below; libesp_native.so links against it.
+            jniLibs.srcDir layout.buildDirectory.dir('openmp/jni').get().asFile
         }
     }
 
@@ -257,6 +259,42 @@ android {
     buildToolsVersion = '36.0.0'
     ndkVersion = '29.0.13113456 rc1'
 }
+
+// The NDK's OpenMP runtime is a shared library, and libesp_native.so links against it when CMake's
+// find_package(OpenMP) succeeds. It lives inside the NDK toolchain, which AGP does not scan for
+// jniLibs, so without this step it is missing from the APK and the app closes on launch with
+// "library libomp.so not found". Stage it next to the other arm64-v8a libraries before packaging.
+def openMpJniDir = layout.buildDirectory.dir('openmp/jni').get().asFile
+def stageOpenMp = tasks.register('stageOpenMp') {
+    outputs.dir(openMpJniDir)
+    doLast {
+        def sdkDir = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+        def localProps = rootProject.file('local.properties')
+        if (localProps.exists()) {
+            def props = new Properties()
+            localProps.withInputStream { props.load(it) }
+            sdkDir = props.getProperty('sdk.dir') ?: sdkDir
+        }
+        if (!sdkDir) throw new GradleException('Android SDK not found: set ANDROID_HOME or sdk.dir in local.properties')
+        def ndkRoot = new File(sdkDir, 'ndk')
+        def wanted = android.ndkVersion?.toString()?.split(' ')?[0]
+        def ndkDir = wanted ? new File(ndkRoot, wanted) : null
+        if (ndkDir == null || !ndkDir.isDirectory()) {
+            ndkDir = ndkRoot.listFiles()?.find { it.isDirectory() }
+        }
+        if (ndkDir == null) throw new GradleException("Android NDK not found under ${ndkRoot}")
+        def runtime = fileTree(new File(ndkDir, 'toolchains/llvm/prebuilt')) {
+            include '*/lib/clang/*/lib/linux/aarch64/libomp.so'
+        }
+        def files = runtime.files
+        if (files.isEmpty()) throw new GradleException("libomp.so for arm64-v8a not found in ${ndkDir}")
+        def outDir = new File(openMpJniDir, 'arm64-v8a')
+        outDir.mkdirs()
+        files.each { file -> copy { from file; into outDir } }
+    }
+}
+tasks.named('preBuild') { dependsOn stageOpenMp }
+tasks.matching { it.name.startsWith('merge') && it.name.endsWith('NativeLibs') }.configureEach { dependsOn stageOpenMp }
 
 // Guard: never let a release APK leave CI signed with an ephemeral debug key.
 // A debug-signed release is fine locally (fast install-and-test loop) but if it

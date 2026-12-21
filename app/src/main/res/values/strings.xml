@@ -252,4 +252,11 @@
     <string name="notice_open_github">Open GitHub</string>
     <string name="notice_dismiss">Got it</string>
     <string name="no_browser">No browser found.</string>
+    <!-- Product key -->
+    <string name="product_key_title">Product key</string>
+    <string name="product_key_subtitle">Enter the product key generated for KERNØX to unlock the app.</string>
+    <string name="product_key_hint">KX-XXXX-XXXX-XXXX-XXXX-XXXX</string>
+    <string name="product_key_activate">Activate</string>
+    <string name="product_key_invalid">That key is not valid. Check it and try again.</string>
+    <string name="product_key_footer">Keys are created on the KERNØX key website.</string>
 </resources>

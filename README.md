@@ -2,6 +2,10 @@
 
 <p align="center"><b>KERNØX</b> is a purple-UI rebrand of <a href="https://github.com/1337XCode/AimBuddy">AimBuddy</a>. Based on AimBuddy; all credit for the original project goes to its authors.</p>
 
+<p align="center"><b>Product key:</b> the app asks for a key on first launch. Generate one at
+<a href="https://kernox-keys.vercel.app">kernox-keys.vercel.app</a>, paste it into the activation screen and tap Activate.
+The key is checked on the phone and remembered, so the app then opens without a network connection.</p>
+
 <p align="center">
   On-device computer vision and control for aiming in touchscreen 3D shooters.<br>
   It finds people in the game picture, marks them, and steers the view toward the nearest one with one extra finger.

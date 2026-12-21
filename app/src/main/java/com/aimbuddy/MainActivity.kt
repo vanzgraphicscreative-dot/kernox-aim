@@ -53,6 +53,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aimbuddy.ui.ActivationScreen
 import com.aimbuddy.ui.AppViewModel
 import com.aimbuddy.ui.UiMessage
 import com.aimbuddy.ui.home.HomeScreen
@@ -155,8 +156,14 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val appearance by viewModel.appearance.collectAsStateWithLifecycle()
             AimBuddyTheme(appearance.mode, appearance.accent) {
-                SystemBarIcons()
-                AppRoot()
+                // The product key gate: the app opens once a key from the KERNØX key website is activated.
+                var activated by rememberSaveable { mutableStateOf(ProductKey.isActivated(this@MainActivity)) }
+                if (activated) {
+                    SystemBarIcons()
+                    AppRoot()
+                } else {
+                    ActivationScreen(onActivated = { activated = true })
+                }
             }
         }
 
